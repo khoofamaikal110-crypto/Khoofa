@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #faf4ea;
+  --color-cream-deep: #f2e8d8;
+  --color-paper: #fffdf8;
+  --color-ink: #2b2118;
+  --color-ink-soft: #71614f;
+  --color-clay: #e0562d;
+  --color-clay-deep: #b8431d;
+  --color-sage: #7b9e6b;
+  --color-sage-deep: #587d49;
+  --color-butter: #f5c453;
+  --color-sky: #93bfe0;
+  --color-rose: #efa8b8;
+
+  --shadow-soft: 0 18px 40px -18px rgb(43 33 24 / 0.22);
+  --shadow-lift: 0 24px 55px -20px rgb(43 33 24 / 0.32);
+
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 8s ease-in-out 1.2s infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--float-rot, 0deg));
+    }
+    50% {
+      transform: translateY(-14px) rotate(var(--float-rot, 0deg));
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-butter);
+  color: var(--color-ink);
+}
+
+/* slim, warm scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-clay) 55%, var(--color-cream));
+  border-radius: 999px;
+  border: 2px solid var(--color-cream);
+}
+
+.texture-dots {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-ink) 9%, transparent) 1.2px,
+    transparent 1.2px
+  );
+  background-size: 22px 22px;
+}
+
+.texture-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-ink) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 6%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* nice focus rings everywhere */
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-clay) 65%, white);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
