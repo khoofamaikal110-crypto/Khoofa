@@ -250,13 +250,13 @@ export function ImportClient() {
       {/* Smart Supplier Link Importer Card */}
       <div className="mt-8 rounded-[2rem] bg-paper p-6 shadow-soft border-2 border-clay/30 md:p-8">
         <div className="flex items-center gap-2.5 text-clay font-extrabold text-xs uppercase tracking-wider">
-          <Sparkles size={16} /> Instant Supplier Link Importer (AliExpress / Website URL)
+          <Sparkles size={16} /> Instant Supplier Link Importer (Markaz / AliExpress / Any URL)
         </div>
         <h2 className="font-display mt-2 text-2xl font-semibold">
           Paste Any Product URL To Auto-Fetch &amp; List
         </h2>
         <p className="mt-1 text-sm text-ink-soft">
-          Paste a link from AliExpress, supplier store, or image page. Our system will extract the title, price estimate, and image for 1-click publishing.
+          Paste a link from Markaz, AliExpress, or any supplier store. Our system will extract the title, price, and images for 1-click publishing.
         </p>
 
         <form onSubmit={handleScrapeUrl} className="mt-4 flex flex-wrap gap-2">
@@ -267,7 +267,7 @@ export function ImportClient() {
               required
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
-              placeholder="https://aliexpress.com/item/100500... or supplier link"
+              placeholder="https://markaz.app/product/... or https://aliexpress.com/item/..."
               className="h-full w-full bg-transparent text-[14px] font-semibold outline-none placeholder:text-ink-soft/50"
             />
           </div>
