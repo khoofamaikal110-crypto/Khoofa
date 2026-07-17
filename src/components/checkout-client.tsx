@@ -77,7 +77,7 @@ export function CheckoutClient({
   const [pending, setPending] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<
-    "cod" | "easypaisa" | "card_transfer"
+    "cod" | "easypaisa"
   >("cod");
   const [transactionId, setTransactionId] = useState("");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -85,7 +85,7 @@ export function CheckoutClient({
   const [success, setSuccess] = useState<{
     orderId: string;
     totalCents: number;
-    paymentMethod: "cod" | "easypaisa" | "card_transfer";
+    paymentMethod: "cod" | "easypaisa";
     transactionId?: string;
     customerName: string;
     address: string;
@@ -115,8 +115,8 @@ export function CheckoutClient({
     e.preventDefault();
     setFormError(null);
     setPending(true);
-    if ((paymentMethod === "easypaisa" || paymentMethod === "card_transfer") && !transactionId.trim()) {
-      setFormError("Please enter your Payment Transaction ID / Reference Number.");
+    if (paymentMethod === "easypaisa" && !transactionId.trim()) {
+      setFormError("Please enter your EasyPaisa Transaction ID (TRX ID).");
       return;
     }
 
@@ -194,9 +194,7 @@ export function CheckoutClient({
               <span className="font-extrabold text-clay">
                 {success.paymentMethod === "cod"
                   ? "Cash on Delivery (COD)"
-                  : success.paymentMethod === "easypaisa"
-                  ? "EasyPaisa Mobile Payment"
-                  : "Bank / Card Transfer"}
+                  : "EasyPaisa Mobile Payment"}
               </span>
               {success.transactionId && (
                 <span className="block text-xs font-mono font-bold text-ink text-nowrap mt-0.5">
@@ -374,24 +372,24 @@ export function CheckoutClient({
               </span>
               Payment Option
             </h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={() => setPaymentMethod("cod")}
                 className={cn(
-                  "flex flex-col items-start gap-2 rounded-2xl p-4 border-2 transition-all text-left",
+                  "flex flex-col items-start gap-2 rounded-2xl p-5 border-2 transition-all text-left",
                   paymentMethod === "cod"
                     ? "border-clay bg-cream shadow-sm"
                     : "border-ink/10 bg-paper hover:border-ink/20"
                 )}
               >
                 <div className="flex items-center justify-between w-full">
-                  <Banknote size={22} className={paymentMethod === "cod" ? "text-clay" : "text-ink-soft"} />
-                  <span className={cn("h-3.5 w-3.5 rounded-full border-2", paymentMethod === "cod" ? "border-clay bg-clay" : "border-ink/30")} />
+                  <Banknote size={24} className={paymentMethod === "cod" ? "text-clay" : "text-ink-soft"} />
+                  <span className={cn("h-4 w-4 rounded-full border-2", paymentMethod === "cod" ? "border-clay bg-clay" : "border-ink/30")} />
                 </div>
-                <span className="font-extrabold text-[14px] text-ink">Cash on Delivery</span>
-                <span className="text-[11.5px] text-ink-soft font-medium leading-tight">
-                  Pay cash directly to courier rider upon parcel delivery.
+                <span className="font-extrabold text-[15px] text-ink mt-2">Cash on Delivery (COD)</span>
+                <span className="text-[12px] text-ink-soft font-medium leading-tight mt-1">
+                  Pay cash directly to courier rider upon parcel delivery. No advance payment required.
                 </span>
               </button>
 
@@ -399,39 +397,19 @@ export function CheckoutClient({
                 type="button"
                 onClick={() => setPaymentMethod("easypaisa")}
                 className={cn(
-                  "flex flex-col items-start gap-2 rounded-2xl p-4 border-2 transition-all text-left",
+                  "flex flex-col items-start gap-2 rounded-2xl p-5 border-2 transition-all text-left",
                   paymentMethod === "easypaisa"
                     ? "border-clay bg-cream shadow-sm"
                     : "border-ink/10 bg-paper hover:border-ink/20"
                 )}
               >
                 <div className="flex items-center justify-between w-full">
-                  <Smartphone size={22} className={paymentMethod === "easypaisa" ? "text-clay" : "text-ink-soft"} />
-                  <span className={cn("h-3.5 w-3.5 rounded-full border-2", paymentMethod === "easypaisa" ? "border-clay bg-clay" : "border-ink/30")} />
+                  <Smartphone size={24} className={paymentMethod === "easypaisa" ? "text-clay" : "text-ink-soft"} />
+                  <span className={cn("h-4 w-4 rounded-full border-2", paymentMethod === "easypaisa" ? "border-clay bg-clay" : "border-ink/30")} />
                 </div>
-                <span className="font-extrabold text-[14px] text-ink">EasyPaisa Mobile</span>
-                <span className="text-[11.5px] text-ink-soft font-medium leading-tight">
-                  Send payment via EasyPaisa app to owner account.
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setPaymentMethod("card_transfer")}
-                className={cn(
-                  "flex flex-col items-start gap-2 rounded-2xl p-4 border-2 transition-all text-left",
-                  paymentMethod === "card_transfer"
-                    ? "border-clay bg-cream shadow-sm"
-                    : "border-ink/10 bg-paper hover:border-ink/20"
-                )}
-              >
-                <div className="flex items-center justify-between w-full">
-                  <Building2 size={22} className={paymentMethod === "card_transfer" ? "text-clay" : "text-ink-soft"} />
-                  <span className={cn("h-3.5 w-3.5 rounded-full border-2", paymentMethod === "card_transfer" ? "border-clay bg-clay" : "border-ink/30")} />
-                </div>
-                <span className="font-extrabold text-[14px] text-ink">Bank Card / IBAN</span>
-                <span className="text-[11.5px] text-ink-soft font-medium leading-tight">
-                  Direct transfer from your bank app or credit/debit card.
+                <span className="font-extrabold text-[15px] text-ink mt-2">Online Payment (EasyPaisa)</span>
+                <span className="text-[12px] text-ink-soft font-medium leading-tight mt-1">
+                  Send payment via EasyPaisa app and enter Transaction ID to confirm order.
                 </span>
               </button>
             </div>
@@ -484,66 +462,6 @@ export function CheckoutClient({
                     value={transactionId}
                     onChange={(e) => setTransactionId(e.target.value)}
                     placeholder="e.g. 9823104812"
-                    className="h-12 w-full rounded-xl border border-ink/15 bg-paper px-4 font-mono font-bold text-ink text-sm outline-none focus:border-clay"
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* Bank Transfer payment instructions */}
-            {paymentMethod === "card_transfer" && (
-              <div className="mt-4 rounded-2xl bg-cream-deep/70 p-5 border border-ink/10 space-y-3">
-                <div className="flex items-center gap-2 text-clay font-extrabold text-sm uppercase tracking-wider">
-                  <Building2 size={18} /> Bank Account & Card Transfer Details
-                </div>
-                <div className="grid gap-2 text-xs font-semibold sm:grid-cols-3 bg-paper p-3.5 rounded-xl border border-ink/8">
-                  <div>
-                    <span className="block text-ink-soft uppercase">Bank Name</span>
-                    <span className="font-extrabold text-ink text-sm">
-                      {settings?.bankName || "Meezan Bank Limited"}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block text-ink-soft uppercase">Account Title</span>
-                    <span className="font-extrabold text-ink text-sm">
-                      {settings?.bankTitle || "Rahib Ali Rind Baloch"}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block text-ink-soft uppercase">Account IBAN</span>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono font-extrabold text-clay text-xs truncate">
-                        {settings?.bankIban || "PK36MEZN0099200102030405"}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          navigator.clipboard.writeText(settings?.bankIban || "PK36MEZN0099200102030405");
-                          setCopiedKey("bank");
-                          setTimeout(() => setCopiedKey(null), 2000);
-                        }}
-                        className="rounded bg-cream px-2 py-0.5 text-[10px] font-extrabold text-ink border hover:bg-ink hover:text-cream"
-                      >
-                        {copiedKey === "bank" ? "Copied!" : "Copy"}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="text-xs font-semibold text-ink-soft">
-                  Transfer <strong>{formatPrice(total)}</strong> to the IBAN above via your Bank App / Card, then enter your transaction reference number below.
-                </div>
-
-                <div>
-                  <label className="block text-xs font-extrabold text-ink uppercase mb-1">
-                    Bank Reference / Transaction ID *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={transactionId}
-                    onChange={(e) => setTransactionId(e.target.value)}
-                    placeholder="e.g. FT2601928301"
                     className="h-12 w-full rounded-xl border border-ink/15 bg-paper px-4 font-mono font-bold text-ink text-sm outline-none focus:border-clay"
                   />
                 </div>

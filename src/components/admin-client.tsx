@@ -235,11 +235,7 @@ function Overview({
                     </td>
                     <td className="py-3 font-extrabold text-xs">
                       <span className="block uppercase text-clay">
-                        {o.paymentMethod === "easypaisa"
-                          ? "EasyPaisa"
-                          : o.paymentMethod === "card_transfer"
-                          ? "Bank / Card"
-                          : "COD"}
+                        {o.paymentMethod === "easypaisa" ? "EasyPaisa" : "COD"}
                       </span>
                       {o.transactionId && (
                         <span className="block font-mono font-bold text-[11.5px] text-ink text-nowrap">
@@ -401,8 +397,6 @@ function OrdersTab({ data, refetch }: { data: Data; refetch: () => Promise<void>
                       <span className="uppercase text-clay">
                         {o.paymentMethod === "easypaisa"
                           ? "EasyPaisa"
-                          : o.paymentMethod === "card_transfer"
-                          ? "Bank / Card Transfer"
                           : "Cash on Delivery"}
                       </span>
                     </div>

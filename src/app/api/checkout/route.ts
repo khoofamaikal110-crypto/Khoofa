@@ -22,11 +22,7 @@ export async function POST(req: Request) {
         ? data.country.trim()
         : "Pakistan";
     const paymentMethod =
-      data?.paymentMethod === "easypaisa"
-        ? "easypaisa"
-        : data?.paymentMethod === "card_transfer"
-        ? "card_transfer"
-        : "cod";
+      data?.paymentMethod === "easypaisa" ? "easypaisa" : "cod";
     const transactionId =
       typeof data?.transactionId === "string" ? data.transactionId.trim() : null;
     const items: IncomingItem[] = Array.isArray(data?.items) ? data.items : [];
