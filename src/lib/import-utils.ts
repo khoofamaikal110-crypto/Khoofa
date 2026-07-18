@@ -15,6 +15,7 @@ export type PreparedRow = {
   stock: number;
   badge: string | null;
   featured: boolean;
+  deliveryTime: string;
   errors: string[];
 };
 
@@ -31,6 +32,7 @@ export const TEMPLATE_COLUMNS = [
   { key: "compare_at", required: false, note: "Old price for sale badges" },
   { key: "badge", required: false, note: 'e.g. "New in", "Bestseller"' },
   { key: "featured", required: false, note: "yes / no — show on homepage" },
+  { key: "delivery_time", required: false, note: 'e.g. "3-5 days" or "10-17 days"' },
 ];
 
 const HEADER_ALIASES: Record<string, string> = {
@@ -72,6 +74,10 @@ const HEADER_ALIASES: Record<string, string> = {
   badge: "badge",
   label: "badge",
   featured: "featured",
+  delivery_time: "delivery_time",
+  delivery: "delivery_time",
+  shipping_time: "delivery_time",
+  "delivery time": "delivery_time",
 };
 
 export function canonicalHeader(h: string): string | null {
@@ -208,6 +214,7 @@ export function prepareRow(raw: RawRow, index: number): PreparedRow {
 
   const compareAtCents = parseMoneyCents(raw.compare_at ?? "");
   const badge = (raw.badge ?? "").trim() || null;
+  const deliveryTime = (raw.delivery_time ?? "3-5 days").trim() || "3-5 days";
 
   return {
     rowNumber: index + 2, // +2 for 1-based + header row
@@ -222,6 +229,7 @@ export function prepareRow(raw: RawRow, index: number): PreparedRow {
     stock,
     badge,
     featured: parseBool(raw.featured ?? ""),
+    deliveryTime,
     errors,
   };
 }

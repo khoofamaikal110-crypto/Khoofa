@@ -9,6 +9,7 @@ export type CartItem = {
   priceCents: number;
   image: string;
   qty: number;
+  deliveryTime?: string;
 };
 
 type CartState = {

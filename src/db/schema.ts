@@ -43,6 +43,7 @@ export const products = pgTable(
     badge: varchar("badge", { length: 40 }),
     ages: varchar("ages", { length: 20 }),
     stock: integer("stock").notNull().default(25),
+    deliveryTime: varchar("delivery_time", { length: 60 }).notNull().default("3-5 days"),
     featured: boolean("featured").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
@@ -90,6 +91,7 @@ export const orders = pgTable("orders", {
         priceCents: number;
         qty: number;
         image: string;
+        deliveryTime?: string;
       }[]
     >().notNull(),
   subtotalCents: integer("subtotal_cents").notNull(),

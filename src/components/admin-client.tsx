@@ -57,6 +57,7 @@ const EMPTY_DRAFT = {
   stock: "50",
   badge: "",
   featured: false,
+  deliveryTime: "3-5 days",
 };
 
 export function AdminClient({ initial }: { initial: Data }) {
@@ -658,8 +659,9 @@ function ProductForm({
           stock: String(editing.stock),
           badge: editing.badge ?? "",
           featured: editing.featured,
+          deliveryTime: editing.deliveryTime || "3-5 days",
         }
-      : { ...EMPTY_DRAFT, collection: categories[0]?.slug ?? "general", categoryLabel: categories[0]?.name ?? "General" }
+      : { ...EMPTY_DRAFT, collection: categories[0]?.slug ?? "general", categoryLabel: categories[0]?.name ?? "General", deliveryTime: "3-5 days" }
   );
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -684,6 +686,7 @@ function ProductForm({
         stock: parseInt(draft.stock, 10) || 0,
         badge: draft.badge || null,
         featured: draft.featured,
+        deliveryTime: draft.deliveryTime || "3-5 days",
       };
       const res = await fetch(
         editing ? `/api/admin/products/${editing.id}` : "/api/admin/products",
@@ -758,6 +761,11 @@ function ProductForm({
         <div>
           <label className="block text-xs font-extrabold uppercase text-ink-soft mb-1">Available Stock</label>
           <input placeholder="e.g. 50" inputMode="numeric" value={draft.stock} onChange={set("stock")} className={field} />
+        </div>
+
+        <div>
+          <label className="block text-xs font-extrabold uppercase text-ink-soft mb-1">Delivery Time</label>
+          <input placeholder="e.g. 3-5 days or 10-17 days" value={draft.deliveryTime} onChange={set("deliveryTime")} className={field} />
         </div>
 
         <div>

@@ -44,6 +44,7 @@ export function validateProductBody(data: Record<string, unknown>) {
           : 25,
       badge: String(data?.badge ?? "").trim() || null,
       featured: Boolean(data?.featured),
+      deliveryTime: String(data?.deliveryTime ?? "3-5 days").trim() || "3-5 days",
     },
   };
 }

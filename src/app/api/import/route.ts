@@ -17,6 +17,7 @@ type IncomingRow = {
   stock?: number;
   badge?: string | null;
   featured?: boolean;
+  deliveryTime?: string;
 };
 
 const ACCENTS = ["clay", "sage", "butter", "sky", "rose"];
@@ -47,6 +48,7 @@ export async function POST(req: Request) {
       stock: number;
       badge: string | null;
       featured: boolean;
+      deliveryTime: string;
       baseSlug: string;
       sourceRow: number;
     };
@@ -96,6 +98,7 @@ export async function POST(req: Request) {
             : 25,
         badge: r.badge?.trim() || null,
         featured: Boolean(r.featured),
+        deliveryTime: String(r.deliveryTime ?? "3-5 days").trim() || "3-5 days",
         baseSlug: slugify(name) || `product-${i + 1}`,
         sourceRow: r.rowNumber ?? i + 2,
       });
@@ -171,6 +174,7 @@ export async function POST(req: Request) {
           ages: null,
           stock: p.stock,
           featured: p.featured,
+          deliveryTime: p.deliveryTime,
         });
         inserted++;
       } catch {

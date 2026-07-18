@@ -138,6 +138,7 @@ export async function POST(req: Request) {
       image: images[0],
       additionalImages: images.slice(1, 3),
       category: category || "general",
+      deliveryTime: "3-5 days",
       sourceUrl: url,
     });
   } catch (e) {

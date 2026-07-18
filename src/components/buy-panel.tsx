@@ -35,6 +35,7 @@ export function BuyPanel({ product }: { product: ProductWithRating }) {
         name: product.name,
         priceCents: product.priceCents,
         image: product.images[0],
+        deliveryTime: product.deliveryTime,
       },
       qty
     );
@@ -118,6 +119,7 @@ export function BuyPanel({ product }: { product: ProductWithRating }) {
                   name: product.name,
                   priceCents: product.priceCents,
                   image: product.images[0],
+                  deliveryTime: product.deliveryTime,
                 },
                 qty
               )
@@ -164,9 +166,9 @@ export function BuyPanel({ product }: { product: ProductWithRating }) {
       <div className="mt-6 rounded-2xl bg-cream-deep/60 p-4 border border-ink/8 flex items-center gap-3">
         <Truck className="text-clay shrink-0" size={22} />
         <div className="text-xs font-bold text-ink leading-tight">
-          Express Shipping Available
+          Delivery Time
           <span className="block font-normal text-ink-soft mt-0.5">
-            Estimated Delivery: 2 to 4 Business Days nationwide
+            {product.deliveryTime}
           </span>
         </div>
       </div>

@@ -526,6 +526,11 @@ export function CheckoutClient({
                   <span className="text-[12.5px] font-semibold text-cream/60">
                     {formatPrice(i.priceCents)} each
                   </span>
+                  {i.deliveryTime && (
+                    <span className="block text-[11px] font-semibold text-butter mt-0.5">
+                      🚚 {i.deliveryTime}
+                    </span>
+                  )}
                 </span>
                 <span className="text-[14.5px] font-extrabold">
                   {formatPrice(i.priceCents * i.qty)}

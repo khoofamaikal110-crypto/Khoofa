@@ -65,6 +65,7 @@ export async function POST(req: Request) {
       priceCents: p.priceCents,
       qty: wanted.get(p.slug)!,
       image: p.images[0] ?? "",
+      deliveryTime: p.deliveryTime,
     }));
 
     const subtotalCents = orderItems.reduce(
