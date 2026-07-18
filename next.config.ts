@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "images.pexels.com" },
       { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "static.markaz.app" },
+      { protocol: "https", hostname: "content.public.markaz.app" },
     ],
   },
   async rewrites() {
