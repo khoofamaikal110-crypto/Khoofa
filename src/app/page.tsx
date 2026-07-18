@@ -9,12 +9,20 @@ import {
   Check,
   HeartHandshake,
   Leaf,
+  RotateCcw,
   ShieldCheck,
   Sparkles,
   Star,
   Truck,
 } from "lucide-react";
-import { getCategories, getFeaturedCategories, getFeaturedProducts } from "@/lib/queries";
+import { 
+  getCategories, 
+  getFeaturedCategories, 
+  getFeaturedProducts,
+  getNewArrivals,
+  getBestDeals,
+  getTrendingProducts
+} from "@/lib/queries";
 import { ACCENT_BG } from "@/lib/constants";
 import { Reveal } from "@/components/reveal";
 import { ProductCard } from "@/components/product-card";
@@ -43,10 +51,13 @@ function MarqueeStrip({ words }: { words: string[] }) {
 }
 
 export default async function HomePage() {
-  const [categories, featuredCats, featured] = await Promise.all([
+  const [categories, featuredCats, featured, newProducts, deals, trending] = await Promise.all([
     getCategories(),
     getFeaturedCategories(4),
-    getFeaturedProducts(8),
+    getFeaturedProducts(12),
+    getNewArrivals(12),
+    getBestDeals(12),
+    getTrendingProducts(12),
   ]);
 
   const marqueeWords = [
@@ -222,135 +233,204 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ————— TRUST BADGES ————— */}
+      <section className="bg-paper border-y border-ink/8 py-6">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            {[
+              { icon: Truck, title: "Cash on Delivery", desc: "Pay when you receive" },
+              { icon: ShieldCheck, title: "Secure Payment", desc: "100% protected checkout" },
+              { icon: BadgePercent, title: "Best Prices", desc: "Guaranteed lowest rates" },
+              { icon: RotateCcw, title: "7-Day Returns", desc: "Easy return policy" },
+            ].map((badge, i) => (
+              <div key={i} className="flex items-center gap-3">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-clay/10 text-clay">
+                  <badge.icon size={22} />
+                </span>
+                <div>
+                  <p className="text-[14px] font-bold text-ink">{badge.title}</p>
+                  <p className="text-[12px] text-ink-soft">{badge.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ————— MARQUEE ————— */}
       <MarqueeStrip words={marqueeWords} />
 
-      {/* ————— CATEGORIES ————— */}
-      <section className="mx-auto max-w-7xl px-5 pt-20 md:px-8 md:pt-28">
+      {/* ————— CATEGORIES HORIZONTAL SCROLL ————— */}
+      <section className="mx-auto max-w-7xl px-5 pt-12 md:px-8 md:pt-16">
         <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-[12.5px] font-extrabold tracking-[0.2em] text-clay uppercase">
-                Wander this way
-              </p>
-              <h2 className="font-display mt-2 text-4xl font-semibold tracking-tight md:text-5xl">
-                Shop by category
-              </h2>
-            </div>
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <h2 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">
+              Shop by Category
+            </h2>
             <Link
               href="/shop"
-              className="group flex items-center gap-1.5 text-[15px] font-extrabold text-ink underline-offset-4 hover:text-clay hover:underline"
+              className="group flex items-center gap-1.5 text-[14px] font-extrabold text-clay hover:underline"
             >
-              Browse everything
-              <ArrowRight
-                size={17}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
+              See All
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </Reveal>
-
-        <div className="mt-10 grid grid-cols-12 gap-4 md:gap-5">
-          {featuredCats.map((c, i) => (
-            <Reveal
-              key={c.slug}
-              delay={i * 0.07}
-              className={
-                i === 0 || i === 3
-                  ? "col-span-12 md:col-span-5"
-                  : "col-span-12 md:col-span-7"
-              }
-            >
+        
+        <div className="no-scrollbar -mx-5 overflow-x-auto px-5 md:-mx-8 md:px-8">
+          <div className="flex gap-4 pb-2">
+            {categories.map((c) => (
               <Link
+                key={c.slug}
                 href={`/shop?collection=${c.slug}`}
-                className="group relative block h-[340px] overflow-hidden rounded-[2rem] shadow-soft transition-shadow duration-500 hover:shadow-lift md:h-[400px]"
+                className="group relative flex h-40 w-40 shrink-0 flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-ink/8 bg-paper transition-all hover:border-clay hover:shadow-soft md:h-48 md:w-48"
               >
                 <Image
                   src={c.image}
                   alt={c.name}
                   fill
-                  sizes="(max-width: 768px) 100vw, 58vw"
-                  className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.07]"
+                  sizes="(max-width: 768px) 160px, 192px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/15 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-7">
-                  <div>
-                    <span
-                      className={`inline-block rounded-full px-3 py-1 text-[11px] font-extrabold tracking-wider text-ink uppercase ${ACCENT_BG[c.accent] ?? "bg-cream"}`}
-                    >
-                      Category
-                    </span>
-                    <h3 className="font-display mt-2.5 text-3xl font-semibold text-cream md:text-4xl">
-                      {c.name}
-                    </h3>
-                    <p className="mt-1.5 max-w-md text-[14px] leading-snug text-cream/85">
-                      {c.blurb}
-                    </p>
-                  </div>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cream text-ink transition-all duration-300 group-hover:rotate-45 group-hover:bg-butter">
-                    <ArrowUpRight size={20} />
-                  </span>
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
+                <span className="relative z-10 px-3 text-center text-[14px] font-bold text-cream md:text-[15px]">
+                  {c.name}
+                </span>
               </Link>
-            </Reveal>
-          ))}
+            ))}
+          </div>
         </div>
-
-        {/* remaining categories as pills */}
-        {categories.length > featuredCats.length && (
-          <Reveal delay={0.1}>
-            <div className="mt-5 flex flex-wrap gap-2.5">
-              {categories
-                .filter((c) => !featuredCats.some((f) => f.slug === c.slug))
-                .map((c) => (
-                  <Link
-                    key={c.slug}
-                    href={`/shop?collection=${c.slug}`}
-                    className="group flex items-center gap-2 rounded-full border-2 border-ink/10 bg-paper px-5 py-2.5 text-[14px] font-extrabold transition-all duration-300 hover:border-ink hover:bg-ink hover:text-cream"
-                  >
-                    {c.name}
-                    <ArrowUpRight
-                      size={15}
-                      className="text-ink-soft transition-colors group-hover:text-butter"
-                    />
-                  </Link>
-                ))}
-            </div>
-          </Reveal>
-        )}
       </section>
 
-      {/* ————— BESTSELLERS ————— */}
-      <section className="mx-auto max-w-7xl px-5 pt-20 md:px-8 md:pt-28">
+      {/* ————— TRENDING PRODUCTS ————— */}
+      <section className="mx-auto max-w-7xl px-5 pt-16 md:px-8 md:pt-20">
         <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex items-center justify-between gap-4 mb-6">
             <div>
-              <p className="text-[12.5px] font-extrabold tracking-[0.2em] text-clay uppercase">
-                Flying off the shelves
+              <p className="text-[12px] font-extrabold tracking-[0.2em] text-clay uppercase">
+                Hot Right Now
               </p>
-              <h2 className="font-display mt-2 text-4xl font-semibold tracking-tight md:text-5xl">
-                This week&apos;s bestsellers
+              <h2 className="font-display mt-1 text-2xl font-semibold tracking-tight md:text-3xl">
+                Trending Products
               </h2>
             </div>
             <Link
               href="/shop?sort=rating"
-              className="group flex items-center gap-1.5 text-[15px] font-extrabold underline-offset-4 hover:text-clay hover:underline"
+              className="group flex items-center gap-1.5 text-[14px] font-extrabold text-clay hover:underline"
             >
-              Shop top rated
-              <ArrowRight
-                size={17}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
+              See All
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
-          {featured.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 4) * 0.06}>
-              <ProductCard product={p} />
-            </Reveal>
-          ))}
+        <div className="no-scrollbar -mx-5 overflow-x-auto px-5 md:-mx-8 md:px-8">
+          <div className="flex gap-4 pb-4">
+            {trending.map((p) => (
+              <div key={p.id} className="w-56 shrink-0 md:w-64">
+                <ProductCard product={p} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ————— NEW ARRIVALS ————— */}
+      <section className="mx-auto max-w-7xl px-5 pt-16 md:px-8 md:pt-20">
+        <Reveal>
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <div>
+              <p className="text-[12px] font-extrabold tracking-[0.2em] text-sage uppercase">
+                Just Landed
+              </p>
+              <h2 className="font-display mt-1 text-2xl font-semibold tracking-tight md:text-3xl">
+                New Arrivals
+              </h2>
+            </div>
+            <Link
+              href="/shop?sort=newest"
+              className="group flex items-center gap-1.5 text-[14px] font-extrabold text-clay hover:underline"
+            >
+              See All
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </Reveal>
+
+        <div className="no-scrollbar -mx-5 overflow-x-auto px-5 md:-mx-8 md:px-8">
+          <div className="flex gap-4 pb-4">
+            {newProducts.map((p) => (
+              <div key={p.id} className="w-56 shrink-0 md:w-64">
+                <ProductCard product={p} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ————— BEST DEALS ————— */}
+      <section className="mx-auto max-w-7xl px-5 pt-16 md:px-8 md:pt-20">
+        <Reveal>
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <div>
+              <p className="text-[12px] font-extrabold tracking-[0.2em] text-rose uppercase">
+                Limited Time Offers
+              </p>
+              <h2 className="font-display mt-1 text-2xl font-semibold tracking-tight md:text-3xl">
+                Best Deals
+              </h2>
+            </div>
+            <Link
+              href="/shop?sort=price-asc"
+              className="group flex items-center gap-1.5 text-[14px] font-extrabold text-clay hover:underline"
+            >
+              See All
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </Reveal>
+
+        <div className="no-scrollbar -mx-5 overflow-x-auto px-5 md:-mx-8 md:px-8">
+          <div className="flex gap-4 pb-4">
+            {deals.map((p) => (
+              <div key={p.id} className="w-56 shrink-0 md:w-64">
+                <ProductCard product={p} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ————— FEATURED PRODUCTS ————— */}
+      <section className="mx-auto max-w-7xl px-5 pt-16 md:px-8 md:pt-20">
+        <Reveal>
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <div>
+              <p className="text-[12px] font-extrabold tracking-[0.2em] text-butter uppercase">
+                Editor&apos;s Pick
+              </p>
+              <h2 className="font-display mt-1 text-2xl font-semibold tracking-tight md:text-3xl">
+                Featured Products
+              </h2>
+            </div>
+            <Link
+              href="/shop"
+              className="group flex items-center gap-1.5 text-[14px] font-extrabold text-clay hover:underline"
+            >
+              See All
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </Reveal>
+
+        <div className="no-scrollbar -mx-5 overflow-x-auto px-5 md:-mx-8 md:px-8">
+          <div className="flex gap-4 pb-4">
+            {featured.map((p) => (
+              <div key={p.id} className="w-56 shrink-0 md:w-64">
+                <ProductCard product={p} />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -410,7 +490,7 @@ export default async function HomePage() {
             <div className="relative aspect-[4/3] -rotate-2 overflow-hidden rounded-[3rem] shadow-lift transition-transform duration-700 hover:rotate-0">
               <Image
                 src="https://images.pexels.com/photos/8285751/pexels-photo-8285751.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1200"
-                alt="Curated ceramics and candles on a wooden table"
+                alt="Ceramics and home goods on wooden table"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
@@ -462,79 +542,20 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ————— TESTIMONIALS ————— */}
-      <section className="mx-auto max-w-7xl px-5 pt-20 md:px-8 md:pt-32">
-        <Reveal>
-          <div className="text-center">
-            <p className="text-[12.5px] font-extrabold tracking-[0.2em] text-clay uppercase">
-              From the review desk
-            </p>
-            <h2 className="font-display mt-2 text-4xl font-semibold tracking-tight md:text-5xl">
-              People are talking
-            </h2>
-          </div>
-        </Reveal>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {[
-            {
-              quote:
-                "Ordered headphones, a candle trio and a linen shirt in one box. Everything arrived gift-wrapped and somehow better than photographed. Dangerous shop.",
-              name: "Marcus D.",
-              meta: "member since 2022 · Amsterdam",
-              tone: "bg-paper",
-              rot: "md:-rotate-1",
-            },
-            {
-              quote:
-                "The curation is the product. I've stopped comparison-shopping — if Khoofa lists it, it's already the version I would have ended up with.",
-              name: "Fatiha K.",
-              meta: "27 orders and counting · Dubai",
-              tone: "bg-butter/30",
-              rot: "md:rotate-1 md:translate-y-4",
-            },
-            {
-              quote:
-                "Returns took one email and zero forms when a size didn't work. New size arrived in two days. This is what every store should feel like.",
-              name: "James W.",
-              meta: "verified buyer · Austin",
-              tone: "bg-rose/25",
-              rot: "md:-rotate-1",
-            },
-          ].map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.08}>
-              <figure
-                className={`h-full rounded-[1.75rem] p-7 shadow-soft transition-transform duration-300 hover:scale-[1.02] hover:rotate-0 ${t.tone} ${t.rot}`}
-              >
-                <Stars rating={5} size={16} />
-                <blockquote className="mt-4 text-[17px] leading-relaxed font-semibold">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-5">
-                  <p className="font-display text-lg font-semibold">{t.name}</p>
-                  <p className="text-[13px] font-bold text-ink-soft">{t.meta}</p>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* ————— NEWSLETTER ————— */}
-      <section className="mx-auto max-w-7xl px-5 pt-20 md:px-8 md:pt-32">
+      <section className="mx-auto max-w-3xl px-5 pt-20 md:px-8 md:pt-32">
         <Reveal>
-          <div className="texture-dots relative overflow-hidden rounded-[2.5rem] bg-clay px-6 py-16 text-center text-cream md:rounded-[3.5rem] md:py-20">
-            <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-cream/10" />
-            <div className="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-ink/10" />
-            <Sparkles className="mx-auto text-butter" size={30} />
-            <h2 className="font-display mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
-              Join the Khoofa club
+          <div className="relative overflow-hidden rounded-[2.5rem] bg-paper p-10 text-center shadow-soft md:p-14">
+            <Sparkles className="mx-auto text-clay" size={28} />
+            <h2 className="font-display mt-4 text-3xl font-semibold md:text-4xl">
+              Get 10% off your first order
             </h2>
-            <p className="mx-auto mt-3 max-w-md text-[16px] text-cream/85">
-              First dibs on new drops, 10% off your first order, and our weekly
-              edit of things worth your money. One email a week, easy out.
+            <p className="mx-auto mt-3 max-w-md text-[15px] text-ink-soft">
+              Join 12,000+ smart shoppers. New drops, secret sales, and zero spam.
             </p>
-            <NewsletterForm />
+            <div className="mt-8">
+              <NewsletterForm />
+            </div>
           </div>
         </Reveal>
       </section>

@@ -142,6 +142,40 @@ export async function getFeaturedProducts(limit = 8) {
   return withRatings(rows);
 }
 
+export async function getNewArrivals(limit = 10) {
+  const rows = await db
+    .select({ p: products, ...ratingAgg })
+    .from(products)
+    .leftJoin(reviews, eq(reviews.productId, products.id))
+    .groupBy(products.id)
+    .orderBy(desc(products.createdAt))
+    .limit(limit);
+  return withRatings(rows);
+}
+
+export async function getBestDeals(limit = 10) {
+  const rows = await db
+    .select({ p: products, ...ratingAgg })
+    .from(products)
+    .leftJoin(reviews, eq(reviews.productId, products.id))
+    .where(sql`${products.compareAtCents} IS NOT NULL AND ${products.compareAtCents} > ${products.priceCents}`)
+    .groupBy(products.id)
+    .orderBy(desc(sql`${products.compareAtCents} - ${products.priceCents}`))
+    .limit(limit);
+  return withRatings(rows);
+}
+
+export async function getTrendingProducts(limit = 10) {
+  const rows = await db
+    .select({ p: products, ...ratingAgg })
+    .from(products)
+    .leftJoin(reviews, eq(reviews.productId, products.id))
+    .groupBy(products.id)
+    .orderBy(desc(sql`COALESCE(AVG(${reviews.rating}), 0)`), desc(sql`COUNT(${reviews.id})`))
+    .limit(limit);
+  return withRatings(rows);
+}
+
 export async function getProductBySlug(slug: string) {
   const rows = await db
     .select({ p: products, ...ratingAgg })
