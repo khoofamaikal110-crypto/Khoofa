@@ -99,7 +99,7 @@ export function SiteFooter({ categories }: { categories: CategoryLite[] }) {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-cream/10 py-6 text-[13px] text-cream/50 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} Khoofa — owned &amp; run by{" "}
+            © {new Date().getFullYear()} Khoofa Shopping ⭐ — owned &amp; run by{" "}
             <a
               href={`mailto:${OWNER.email}`}
               title={OWNER.email}
@@ -118,7 +118,7 @@ export function SiteFooter({ categories }: { categories: CategoryLite[] }) {
           aria-hidden
           className="font-display -mb-6 text-center text-[22vw] leading-[0.8] font-semibold tracking-tight text-cream/6 select-none md:-mb-12 md:text-[19rem]"
         >
-          khoofa
+          khoofa shopping ⭐
         </div>
       </div>
     </footer>

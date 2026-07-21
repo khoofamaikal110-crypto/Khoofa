@@ -215,7 +215,7 @@ export default async function HomePage() {
                   <circle cx="50" cy="50" r="50" className="fill-ink" />
                   <text className="fill-cream text-[10.5px] font-bold tracking-[2.5px] uppercase">
                     <textPath href="#circlePath">
-                      khoofa · good things · every day ·
+                      khoofa shopping ⭐ · good things · every day ·
                     </textPath>
                   </text>
                   <Star
@@ -514,7 +514,7 @@ export default async function HomePage() {
                 A general store with strong opinions
               </h2>
               <p className="mt-5 text-[16.5px] leading-relaxed text-ink-soft">
-                Khoofa started as a single shelf of things we loved and
+                Khoofa Shopping ⭐ started as a single shelf of things we loved and
                 couldn&apos;t find elsewhere. Today it&apos;s seven departments
                 and growing — but the rule hasn&apos;t changed: every product is
                 bought, used and argued over by our team before it&apos;s

@@ -14,6 +14,7 @@ type IncomingRow = {
   collection?: string;
   categoryLabel?: string;
   images?: string[];
+  videoUrl?: string | null;
   stock?: number;
   badge?: string | null;
   featured?: boolean;
@@ -45,6 +46,7 @@ export async function POST(req: Request) {
       collection: string;
       categoryLabel: string;
       images: string[];
+      videoUrl: string | null;
       stock: number;
       badge: string | null;
       featured: boolean;
@@ -92,6 +94,7 @@ export async function POST(req: Request) {
         collection: slugify(String(r.collection ?? "")) || "general",
         categoryLabel: r.categoryLabel?.trim() || "General",
         images,
+        videoUrl: r.videoUrl?.trim() || null,
         stock:
           Number.isFinite(Number(r.stock)) && Number(r.stock) >= 0
             ? Math.round(Number(r.stock))
@@ -170,6 +173,7 @@ export async function POST(req: Request) {
           collection: p.collection,
           category: p.categoryLabel,
           images: p.images,
+          videoUrl: p.videoUrl,
           badge: p.badge,
           ages: null,
           stock: p.stock,

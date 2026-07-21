@@ -21,13 +21,13 @@ const nunito = Nunito_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://khoofa.com"),
   title: {
-    default: "Khoofa — Premium General Online Store & Dropshipping",
-    template: "%s · Khoofa",
+    default: "Khoofa Shopping ⭐ — Premium General Online Store & Dropshipping",
+    template: "%s · Khoofa Shopping ⭐",
   },
   description:
-    "Shop trending fashion, electronics, home decor, toys, and essentials on Khoofa. Cash on delivery nationwide, 30-day money back guarantee, and express shipping.",
+    "Shop trending fashion, electronics, home decor, toys, and essentials on Khoofa Shopping. Cash on delivery nationwide, 30-day money back guarantee, and express shipping.",
   keywords: [
-    "Khoofa store",
+    "Khoofa Shopping store",
     "online shopping",
     "dropshipping store",
     "electronics",
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://khoofa.com",
-    siteName: "Khoofa Store",
-    title: "Khoofa — Good Things For Every Day",
+    siteName: "Khoofa Shopping ⭐",
+    title: "Khoofa Shopping ⭐ — Good Things For Every Day",
     description: "Trending products in fashion, electronics, home, and beauty with Cash on Delivery.",
   },
 };
@@ -57,7 +57,7 @@ export default async function RootLayout({
   const storeSchema = {
     "@context": "https://schema.org",
     "@type": "OnlineStore",
-    name: "Khoofa Store",
+    name: "Khoofa Shopping ⭐",
     description: "Multi-category online marketplace and dropshipping store.",
     url: process.env.NEXT_PUBLIC_SITE_URL || "https://khoofa.com",
     logo: `${process.env.NEXT_PUBLIC_SITE_URL || "https://khoofa.com"}/images/hero.jpg`,

@@ -13,7 +13,9 @@ import {
   Sparkles,
   X,
   LayoutGrid,
+  User,
 } from "lucide-react";
+import { CustomerAuthModal } from "@/components/customer-auth-modal";
 import { cn } from "@/lib/utils";
 import { cartCount, useCart } from "@/lib/cart-store";
 import type { CategoryLite } from "@/lib/constants";
@@ -22,7 +24,7 @@ const TICKER = [
   { icon: Truck, text: "Cash on Delivery Available Across Pakistan · Free Shipping over Rs. 5,000" },
   { icon: Star, text: "4.9/5 Rating from Verified Customers" },
   { icon: Gift, text: "Fast Express Shipping in 2 to 4 Days" },
-  { icon: Sparkles, text: "Khoofa Official Dropshipping Store" },
+  { icon: Sparkles, text: "Khoofa Shopping ⭐ Official Dropshipping Store" },
 ];
 
 function Ticker() {
@@ -53,7 +55,7 @@ export function Logo({ className }: { className?: string }) {
         className
       )}
     >
-      khoofa<span className="text-clay">.</span>
+      Khoofa Shopping <span className="text-clay">⭐</span>
     </Link>
   );
 }
@@ -61,6 +63,8 @@ export function Logo({ className }: { className?: string }) {
 export function SiteHeader({ categories }: { categories: CategoryLite[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const items = useCart((s) => s.items);
   const openCart = useCart((s) => s.openCart);
   const [hydrated, setHydrated] = useState(false);
@@ -128,6 +132,19 @@ export function SiteHeader({ categories }: { categories: CategoryLite[] }) {
               <Search size={20} />
             </Link>
             <button
+              onClick={() => {
+                setAuthMode("login");
+                setAuthModalOpen(true);
+              }}
+              aria-label="Customer login"
+              className="flex h-11 items-center gap-2 rounded-full border-2 border-ink/10 px-4 text-ink transition-all duration-300 hover:border-clay hover:bg-clay/5 sm:px-5"
+            >
+              <User size={18} />
+              <span className="hidden text-[15px] font-semibold sm:inline">
+                Login
+              </span>
+            </button>
+            <button
               onClick={openCart}
               aria-label="Open your basket"
               className="group relative flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-cream transition-all duration-300 hover:bg-clay hover:shadow-lift sm:px-5"
@@ -189,6 +206,19 @@ export function SiteHeader({ categories }: { categories: CategoryLite[] }) {
           </div>
         </div>
       </div>
+
+      {/* Customer Auth Modal */}
+      {authModalOpen && (
+        <CustomerAuthModal
+          isOpen={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+          onSuccess={() => {
+            setAuthModalOpen(false);
+            window.location.reload();
+          }}
+          initialMode={authMode}
+        />
+      )}
     </header>
   );
 }

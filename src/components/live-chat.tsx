@@ -35,7 +35,7 @@ export function LiveChat() {
       id: "welcome",
       role: "assistant",
       content:
-        "Hi there! 👋 I am your **Khoofa AI Shopping Assistant**.\n\nAsk me anything about product quality, specs, or delivery times. You can also place an order directly with me!",
+        "Hi there! 👋 I am your **Khoofa Shopping ⭐ AI Assistant**.\n\nAsk me anything about product quality, specs, or delivery times. You can also place an order directly with me!",
     },
   ]);
 
@@ -175,7 +175,7 @@ export function LiveChat() {
                 </span>
                 <div>
                   <h3 className="font-display text-lg font-semibold leading-tight">
-                    Khoofa AI Assistant
+                    Khoofa Shopping ⭐ AI Assistant
                   </h3>
                   <span className="flex items-center gap-1.5 text-[11px] text-butter font-bold">
                     <span className="h-2 w-2 rounded-full bg-sage animate-pulse" />

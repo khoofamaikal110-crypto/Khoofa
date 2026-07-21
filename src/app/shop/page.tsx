@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Shop everything",
   description:
-    "Browse the full Khoofa store: fashion, electronics, home goods, toys, beauty and more — filter by category or price, sort to your heart's content.",
+    "Browse the full Khoofa Shopping ⭐ store: fashion, electronics, home goods, toys, beauty and more — filter by category or price, sort to your heart's content.",
 };
 
 export default async function ShopPage({

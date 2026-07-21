@@ -5,7 +5,7 @@ import { Lock, ShieldCheck } from "lucide-react";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Khoofa commitment to customer data protection, secure transactions, and privacy standards.",
+    "Khoofa Shopping ⭐ commitment to customer data protection, secure transactions, and privacy standards.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
           Privacy & Security Policy
         </h1>
         <p className="mt-2 text-sm font-semibold text-ink-soft">
-          Your personal data is fully encrypted and safe with Khoofa.
+          Your personal data is fully encrypted and safe with Khoofa Shopping ⭐.
         </p>
       </div>
 
@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
             <Lock className="text-clay" size={24} /> Data Collection & Protection
           </h2>
           <p className="mt-3">
-            At Khoofa, we only collect information necessary to fulfill your orders — such as shipping address, full name, contact number, and email. We never sell, trade, or share your contact details with third-party advertisers.
+            At Khoofa Shopping ⭐, we only collect information necessary to fulfill your orders — such as shipping address, full name, contact number, and email. We never sell, trade, or share your contact details with third-party advertisers.
           </p>
         </section>
 

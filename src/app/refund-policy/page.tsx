@@ -5,7 +5,7 @@ import { RotateCcw, ShieldCheck, CheckCircle2 } from "lucide-react";
 export const metadata: Metadata = {
   title: "Return & Refund Policy",
   description:
-    "Khoofa hassle-free 30-day return policy. Easy money-back guarantee, damaged product replacements, and return procedures.",
+    "Khoofa Shopping ⭐ hassle-free 30-day return policy. Easy money-back guarantee, damaged product replacements, and return procedures.",
 };
 
 export default function RefundPolicyPage() {

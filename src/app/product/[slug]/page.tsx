@@ -23,14 +23,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
-  if (!product) return { title: "Product Not Found | Khoofa" };
+  if (!product) return { title: "Product Not Found | Khoofa Shopping ⭐" };
   const price = (product.priceCents / 100).toFixed(2);
   return {
-    title: `${product.name} - $${price} | Khoofa Store`,
-    description: `${product.tagline} — ${product.description.slice(0, 150)}... Buy online at Khoofa with Cash on Delivery and fast nationwide delivery.`,
-    keywords: [product.name, product.category, product.collection, "dropshipping store", "buy online", "Khoofa"],
+    title: `${product.name} - Rs. ${price} | Khoofa Shopping ⭐`,
+    description: `${product.tagline} — ${product.description.slice(0, 150)}... Buy online at Khoofa Shopping ⭐ with Cash on Delivery and fast nationwide delivery.`,
+    keywords: [product.name, product.category, product.collection, "dropshipping store", "buy online", "Khoofa Shopping"],
     openGraph: {
-      title: `${product.name} | Khoofa`,
+      title: `${product.name} | Khoofa Shopping ⭐`,
       description: product.tagline,
       type: "website",
       images: [
@@ -127,6 +127,7 @@ export default async function ProductPage({
           images={product.images}
           name={product.name}
           badge={product.badge}
+          videoUrl={product.videoUrl}
         />
         <BuyPanel product={product} />
       </div>

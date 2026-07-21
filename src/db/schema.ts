@@ -40,6 +40,7 @@ export const products = pgTable(
     // free-form product type label, e.g. "Audio", "Skincare"
     category: varchar("category", { length: 60 }).notNull(),
     images: jsonb("images").$type<string[]>().notNull().default([]),
+    videoUrl: text("video_url"),
     badge: varchar("badge", { length: 40 }),
     ages: varchar("ages", { length: 20 }),
     stock: integer("stock").notNull().default(25),
@@ -111,6 +112,66 @@ export const settings = pgTable("settings", {
   key: varchar("key", { length: 80 }).primaryKey(),
   value: text("value").notNull(),
 });
+
+// ————— Customer Authentication (Separate from Admin) —————
+export const customers = pgTable(
+  "customers",
+  {
+    id: serial("id").primaryKey(),
+    name: varchar("name", { length: 160 }).notNull(),
+    email: varchar("email", { length: 200 }).notNull().unique(),
+    phone: varchar("phone", { length: 40 }),
+    passwordHash: varchar("password_hash", { length: 255 }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    index("customers_email_idx").on(t.email),
+  ]
+);
+
+export const customerSessions = pgTable(
+  "customer_sessions",
+  {
+    id: serial("id").primaryKey(),
+    customerId: integer("customer_id")
+      .notNull()
+      .references(() => customers.id, { onDelete: "cascade" }),
+    token: varchar("token", { length: 255 }).notNull().unique(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    index("customer_sessions_token_idx").on(t.token),
+    index("customer_sessions_customer_idx").on(t.customerId),
+  ]
+);
+
+export const wishlists = pgTable(
+  "wishlists",
+  {
+    id: serial("id").primaryKey(),
+    customerId: integer("customer_id")
+      .notNull()
+      .references(() => customers.id, { onDelete: "cascade" }),
+    productId: integer("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    index("wishlists_customer_idx").on(t.customerId),
+    index("wishlists_product_idx").on(t.productId),
+  ]
+);
 
 export type Category = typeof categories.$inferSelect;
 export type Product = typeof products.$inferSelect;

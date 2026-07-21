@@ -51,7 +51,7 @@ export function AdminLogin() {
         </div>
 
         <p className="mt-2 text-[13.5px] font-semibold text-ink-soft">
-          Enter your Owner username & password to access Khoofa Control Panel.
+          Enter your Owner username & password to access Khoofa Shopping ⭐ Control Panel.
         </p>
 
         <div className="mt-6 space-y-3 text-left">

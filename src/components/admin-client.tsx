@@ -656,12 +656,13 @@ function ProductForm({
           image1: editing.images[0] ?? "",
           image2: editing.images[1] ?? "",
           image3: editing.images[2] ?? "",
+          videoUrl: editing.videoUrl || "",
           stock: String(editing.stock),
           badge: editing.badge ?? "",
           featured: editing.featured,
           deliveryTime: editing.deliveryTime || "3-5 days",
         }
-      : { ...EMPTY_DRAFT, collection: categories[0]?.slug ?? "general", categoryLabel: categories[0]?.name ?? "General", deliveryTime: "3-5 days" }
+      : { ...EMPTY_DRAFT, collection: categories[0]?.slug ?? "general", categoryLabel: categories[0]?.name ?? "General", deliveryTime: "3-5 days", videoUrl: "" }
   );
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -683,6 +684,7 @@ function ProductForm({
         collection: draft.collection,
         categoryLabel: draft.categoryLabel,
         images: [draft.image1, draft.image2, draft.image3].filter(Boolean),
+        videoUrl: draft.videoUrl || null,
         stock: parseInt(draft.stock, 10) || 0,
         badge: draft.badge || null,
         featured: draft.featured,
@@ -776,6 +778,11 @@ function ProductForm({
         <div>
           <label className="block text-xs font-extrabold uppercase text-ink-soft mb-1">Second Gallery Image URL</label>
           <input placeholder="https://images.pexels.com/..." value={draft.image2} onChange={set("image2")} className={field} />
+        </div>
+
+        <div className="md:col-span-2">
+          <label className="block text-xs font-extrabold uppercase text-ink-soft mb-1">Product Video URL (MP4, optional)</label>
+          <input placeholder="https://example.com/video.mp4" value={draft.videoUrl} onChange={set("videoUrl")} className={field} />
         </div>
 
         <div>
@@ -1034,7 +1041,7 @@ function SettingsTab({
     <form onSubmit={submit} className="max-w-2xl rounded-[1.75rem] bg-paper p-6 shadow-soft md:p-8">
       <h3 className="font-display text-2xl font-semibold">Store Information</h3>
       <p className="mt-1.5 text-[14px] text-ink-soft">
-        Manage the contact info and locations displayed across Khoofa.
+        Manage the contact info and locations displayed across Khoofa Shopping ⭐.
       </p>
 
       <div className="mt-6 space-y-5">

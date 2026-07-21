@@ -5,7 +5,7 @@ import { Clock, ShieldCheck, Truck, RotateCcw } from "lucide-react";
 export const metadata: Metadata = {
   title: "Shipping & Delivery Policy",
   description:
-    "Learn about Khoofa delivery timelines, Cash on Delivery (COD) availability, free shipping thresholds, and order tracking.",
+    "Learn about Khoofa Shopping ⭐ delivery timelines, Cash on Delivery (COD) availability, free shipping thresholds, and order tracking.",
 };
 
 export default function ShippingPolicyPage() {
@@ -32,7 +32,7 @@ export default function ShippingPolicyPage() {
             <Truck className="text-clay" size={24} /> 1. Delivery Coverage & Timelines
           </h2>
           <p className="mt-3">
-            At <strong>Khoofa</strong>, we partner with top logistics couriers to ensure fast and secure doorstep delivery across all regions.
+            At <strong>Khoofa Shopping ⭐</strong>, we partner with top logistics couriers to ensure fast and secure doorstep delivery across all regions.
           </p>
           <ul className="mt-4 space-y-2.5 list-disc pl-5 font-semibold text-ink-soft">
             <li><strong>Standard Delivery:</strong> 2 to 4 business days.</li>

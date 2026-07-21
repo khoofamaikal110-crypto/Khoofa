@@ -38,6 +38,7 @@ export function validateProductBody(data: Record<string, unknown>) {
       collection,
       category: categoryLabel,
       images,
+      videoUrl: String(data?.videoUrl ?? "").trim() || null,
       stock:
         Number.isFinite(Number(data?.stock)) && Number(data.stock) >= 0
           ? Math.round(Number(data.stock))

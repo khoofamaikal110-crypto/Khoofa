@@ -7,7 +7,7 @@ import { maskEmail } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Get in touch with Khoofa support. Reach us directly via WhatsApp, email or message form. Fast support for all orders.",
+    "Get in touch with Khoofa Shopping ⭐ support. Reach us directly via WhatsApp, email or message form. Fast support for all orders.",
 };
 
 export default async function ContactPage() {
@@ -30,7 +30,7 @@ export default async function ContactPage() {
           <MessageCircle size={14} /> Here to Help
         </span>
         <h1 className="font-display mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
-          Get in Touch with Khoofa
+          Get in Touch with Khoofa Shopping ⭐
         </h1>
         <p className="mt-3 text-[16px] text-ink-soft leading-relaxed">
           Have questions about a product, delivery status, or custom dropshipping request? We respond within minutes!

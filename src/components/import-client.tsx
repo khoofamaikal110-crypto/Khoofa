@@ -362,7 +362,7 @@ export function ImportClient() {
                 className="h-12 flex-1 rounded-full bg-clay font-bold text-cream text-sm hover:bg-clay-deep transition-colors flex items-center justify-center gap-2"
               >
                 {scraping ? <Loader2 size={16} className="animate-spin" /> : <PackageCheck size={18} />}
-                Publish Extracted Product to Khoofa Store
+                Publish Extracted Product to Khoofa Shopping ⭐ Store
               </button>
               <button
                 type="button"

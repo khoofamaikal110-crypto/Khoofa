@@ -12,6 +12,7 @@ export type PreparedRow = {
   collection: string;
   categoryLabel: string;
   images: string[];
+  videoUrl: string | null;
   stock: number;
   badge: string | null;
   featured: boolean;
@@ -25,6 +26,7 @@ export const TEMPLATE_COLUMNS = [
   { key: "name", required: true, note: "Product title" },
   { key: "price", required: true, note: "Number in PKR, e.g. 2999" },
   { key: "image", required: true, note: "Image URL — separate multiple with ;" },
+  { key: "video_url", required: false, note: "Product video URL (MP4, YouTube, etc.)" },
   { key: "description", required: false, note: "Full product description" },
   { key: "category", required: false, note: "Slug or name — new ones are auto-created" },
   { key: "tagline", required: false, note: "Short one-liner" },
@@ -215,6 +217,7 @@ export function prepareRow(raw: RawRow, index: number): PreparedRow {
   const compareAtCents = parseMoneyCents(raw.compare_at ?? "");
   const badge = (raw.badge ?? "").trim() || null;
   const deliveryTime = (raw.delivery_time ?? "3-5 days").trim() || "3-5 days";
+  const videoUrl = (raw.video_url ?? "").trim() || null;
 
   return {
     rowNumber: index + 2, // +2 for 1-based + header row
@@ -226,6 +229,7 @@ export function prepareRow(raw: RawRow, index: number): PreparedRow {
     collection,
     categoryLabel,
     images,
+    videoUrl,
     stock,
     badge,
     featured: parseBool(raw.featured ?? ""),
